@@ -1,8 +1,10 @@
-
 import { createClient } from '@supabase/supabase-js';
 
-// بيانات الاتصال الجديدة لـ Supabase - وكالة الشويع للقات
-const supabaseUrl = 'https://xmuhxplikeohlutvmntf.supabase.co';
-const supabaseAnonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhtdWh4cGxpa2VvaGx1dHZtbnRmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjcyNTIwNDQsImV4cCI6MjA4MjgyODA0NH0.K94qX1Qy8g40CjMkIXFuUkCckGYh-dffN970zFBAiw8';
+const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL as string | undefined;
+const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+  console.warn('Supabase keys not found. Make sure to set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in .env');
+}
+
+export const supabase = createClient(SUPABASE_URL ?? '', SUPABASE_ANON_KEY ?? '');
